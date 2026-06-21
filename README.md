@@ -1,16 +1,96 @@
-# React + Vite
+# Mini Tienda en Línea - React + Firebase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción del proyecto
 
-Currently, two official plugins are available:
+Este proyecto es una mini tienda en línea desarrollada con React y Firebase Firestore como base de datos.  
+Permite a los usuarios iniciar sesión con su correo, visualizar productos, agregarlos a un carrito y generar órdenes que se almacenan en Firestore.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Login de usuario
+- El usuario ingresa su correo electrónico.
+- Si el usuario existe en Firestore, inicia sesión.
+- Si no existe, se crea automáticamente en la colección `usuarios`.
+- El `userId` se guarda en `localStorage`.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Catálogo de productos
+- Productos obtenidos desde la colección `productos` en Firestore.
+- Cada producto incluye:
+  - Nombre
+  - Precio
+  - Imagen
+- Permite seleccionar cantidad y agregar al carrito.
+
+---
+
+### Carrito de compras
+- Permite agregar múltiples productos.
+- Calcula subtotal y total automáticamente.
+- Permite incrementar cantidades.
+- Muestra ticket de compra en tiempo real.
+
+---
+
+### Órdenes
+- Al confirmar compra, se guarda una orden en Firestore en la colección `ordenes`.
+- Los productos se guardan usando `JSON.stringify`.
+- El usuario se asocia a la orden mediante `userId`.
+
+---
+
+### Vista de órdenes
+- Muestra todas las órdenes del usuario logueado.
+- Convierte los productos usando `JSON.parse`.
+- Permite eliminar órdenes.
+
+---
+
+## Base de datos (Firestore)
+
+Se utilizaron las siguientes colecciones:
+
+- `usuarios`
+- `productos`
+- `ordenes`
+
+---
+
+## Evidencia de Firestore
+
+![Firestore DB](./public/firestore.png)
+
+---
+
+## Tecnologías utilizadas
+
+- React
+- Vite
+- Firebase Firestore
+- JavaScript (ES6+)
+- HTML + CSS inline
+
+---
+
+## Cómo ejecutar el proyecto
+
+```bash
+npm install
+npm run dev
+
+---
+
+## Repositorio
+
+🔗 https://github.com/Devinni4k/mini-tienda-react-firebase.git
+
+---
+
+Autor
+
+Proyecto desarrollado como práctica final de React + Firebase.
+
+---
